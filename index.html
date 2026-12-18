@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="home-lock">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -317,6 +317,39 @@ a.polaroid-link:hover .cap-link, a.polaroid-link:focus-visible .cap-link{color:v
     -webkit-mask-image:none; mask-image:none;
   }
 }
+
+/* ---- CTV Your Morning feature, below the first screen ----
+   youtube-nocookie.com keeps YouTube's tracking cookies off until someone
+   presses play, and loading="lazy" means the iframe isn't even requested
+   until it nears the viewport, so the homepage loads exactly as before. */
+.tv-feature{
+  padding:clamp(40px,7vh,72px) 16px clamp(48px,8vh,80px);
+  background:var(--paper-deep);
+  border-top:1px solid var(--line);
+}
+.tv-feature-inner{max-width:900px; margin:0 auto; text-align:center;}
+.tv-feature h2{
+  font-family:var(--font-sans); font-weight:500;
+  font-size:clamp(26px,3.4vw,38px); line-height:1.2;
+  color:var(--ink); margin:0;
+}
+.tv-feature p{
+  font-size:clamp(18px,1.8vw,20px); color:var(--ink-soft);
+  max-width:56ch; margin:14px auto 28px;
+}
+.tv-frame{
+  position:relative; width:100%; aspect-ratio:16/9;
+  border-radius:var(--radius); overflow:hidden;
+  background:var(--ink);
+  box-shadow:0 12px 30px rgba(35,43,54,.16);
+}
+.tv-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+.tv-feature .tv-link{
+  display:inline-block; margin-top:20px; padding:10px 4px;
+  font-size:18px; font-weight:500; color:var(--teal);
+}
+.tv-feature .tv-link:hover{color:var(--teal-deep);}
+.tv-feature .tv-link:focus-visible{outline:3px solid var(--teal); outline-offset:2px; border-radius:6px;}
 
 /* ===================================================
    GET STARTED — CHOICE PAGE
@@ -685,7 +718,7 @@ footer a:hover{color:#fff;}
 
 </style>
 </head>
-<body class="home-lock">
+<body>
 
 <div class="home-screen">
   <header class="site">
@@ -741,6 +774,7 @@ footer a:hover{color:#fff;}
           <li><a href="https://www.theregional.com/west-vancouver-students-aim-to-combat-senior-loneliness-with-new-program/" target="_blank" rel="noopener" aria-label="Read the The Regional article about CareQuest (opens in a new tab)"><img src="images/press-theregional.png" alt="The Regional" width="385" height="96"></a></li>
           <li><a href="https://www.stcatharinesstandard.ca/news/canada/west-vancouver-students-aim-to-combat-senior-loneliness-with-new-program/article_bcf9f6e5-a8bf-50b6-95e1-fb1f45507b33.html" target="_blank" rel="noopener" aria-label="Read the The St. Catharines Standard article about CareQuest (opens in a new tab)"><img src="images/press-thestandard.png" alt="The St. Catharines Standard" width="600" height="96"></a></li>
           <li><a href="https://www.therecord.com/news/canada/west-vancouver-students-aim-to-combat-senior-loneliness-with-new-program/article_173cf8b7-8827-5065-af2d-0d4757c3972c.html" target="_blank" rel="noopener" aria-label="Read the Waterloo Region Record article about CareQuest (opens in a new tab)"><img src="images/press-waterlooregionrecord.png" alt="Waterloo Region Record" width="365" height="96"></a></li>
+          <li><a href="https://www.youtube.com/watch?v=SB4hHuo9hUA" target="_blank" rel="noopener" aria-label="Watch the CTV Your Morning segment about CareQuest on YouTube (opens in a new tab)"><img src="images/press-ctv-yourmorning.png" alt="CTV Your Morning" width="187" height="96"></a></li>
         </ul>
         <ul class="press-list" aria-hidden="true">
           <li><a href="https://vancouver.citynews.ca/2026/11/26/carequest-program/" target="_blank" rel="noopener" tabindex="-1"><img src="images/press-citynews.png" alt="" width="121" height="96"></a></li>
@@ -754,11 +788,23 @@ footer a:hover{color:#fff;}
           <li><a href="https://www.theregional.com/west-vancouver-students-aim-to-combat-senior-loneliness-with-new-program/" target="_blank" rel="noopener" tabindex="-1"><img src="images/press-theregional.png" alt="" width="385" height="96"></a></li>
           <li><a href="https://www.stcatharinesstandard.ca/news/canada/west-vancouver-students-aim-to-combat-senior-loneliness-with-new-program/article_bcf9f6e5-a8bf-50b6-95e1-fb1f45507b33.html" target="_blank" rel="noopener" tabindex="-1"><img src="images/press-thestandard.png" alt="" width="600" height="96"></a></li>
           <li><a href="https://www.therecord.com/news/canada/west-vancouver-students-aim-to-combat-senior-loneliness-with-new-program/article_173cf8b7-8827-5065-af2d-0d4757c3972c.html" target="_blank" rel="noopener" tabindex="-1"><img src="images/press-waterlooregionrecord.png" alt="" width="365" height="96"></a></li>
+          <li><a href="https://www.youtube.com/watch?v=SB4hHuo9hUA" target="_blank" rel="noopener" tabindex="-1"><img src="images/press-ctv-yourmorning.png" alt="" width="187" height="96"></a></li>
         </ul>
       </div>
     </div>
   </section>
 </div>
+
+<section class="tv-feature" aria-labelledby="tvHeading">
+  <div class="tv-feature-inner">
+    <h2 id="tvHeading">CareQuest on CTV Your Morning</h2>
+    <p>CareQuest was featured on CTV's national morning show. Watch the segment to see how we bring young volunteers and seniors together.</p>
+    <div class="tv-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/SB4hHuo9hUA" title="CareQuest on CTV Your Morning (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <a class="tv-link" href="https://www.youtube.com/watch?v=SB4hHuo9hUA" target="_blank" rel="noopener" aria-label="Watch the CTV Your Morning segment on YouTube (opens in a new tab)">Watch on YouTube <span aria-hidden="true">→</span></a>
+  </div>
+</section>
 
 </body>
 </html>
