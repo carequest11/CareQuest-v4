@@ -123,18 +123,19 @@ html.home-lock, body.home-lock{
   height:100%;
   overflow:hidden;
 }
+/* The first block sizes to its content rather than filling the screen,
+   so the CTV section below starts within a laptop-height viewport. The
+   hero keeps a min-height only so the pinned polaroids have room. */
 .home-screen{
-  height:100vh;
-  height:100dvh;
   display:flex;
   flex-direction:column;
 }
 .home-hero{
-  flex:1;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:24px 28px;
+  min-height:360px;
+  padding:clamp(12px,2vh,24px) 28px;
   position:relative;
 }
 .home-hero-inner{
@@ -162,7 +163,7 @@ html.home-lock, body.home-lock{
   font-size:clamp(16px,1.6vw,19px);
   color:var(--ink-soft);
   max-width:52ch;
-  margin:clamp(12px,2vh,22px) auto clamp(20px,3vh,32px);
+  margin:clamp(10px,1.6vh,18px) auto clamp(16px,2.4vh,26px);
 }
 .home-ctas{display:flex; gap:16px; flex-wrap:wrap; justify-content:center;}
 .home-postmark{
@@ -220,10 +221,10 @@ a.polaroid-link:hover .cap-link, a.polaroid-link:focus-visible .cap-link{color:v
    so pin-2 drops to the bottom-right corner to keep them diagonal. */
 .polaroid{width:240px;}
 .polaroid img{height:166px;}
-.pin-1{top:13%; left:6%; transform:rotate(-8deg);}
+.pin-1{top:18px; left:6%; transform:rotate(-8deg);}
 .pin-1 .tape{top:-13px; left:50%; transform:translateX(-50%) rotate(-4deg);}
 .pin-1.polaroid-link:hover, .pin-1.polaroid-link:focus-visible{transform:rotate(-5deg) translateY(-6px) scale(1.03);}
-.pin-2{top:19%; right:6%; transform:rotate(6deg);}
+.pin-2{top:30px; right:6%; transform:rotate(6deg);}
 .pin-2 .tape{top:-12px; left:50%; transform:translateX(-50%) rotate(5deg);}
 .pin-2.polaroid-link:hover, .pin-2.polaroid-link:focus-visible{transform:rotate(3deg) translateY(-6px) scale(1.03);}
 
@@ -241,7 +242,9 @@ a.polaroid-link:hover .cap-link, a.polaroid-link:focus-visible .cap-link{color:v
   .pin-2.polaroid-link:hover, .pin-2.polaroid-link:focus-visible{transform:rotate(-3deg) translateY(-6px) scale(1.03);}
 }
 @media (max-width:600px){
-  .pin-1, .pin-2{display:none;}
+  /* a.polaroid-link{display:block} would otherwise win on specificity */
+  .home-hero{min-height:0;}
+  a.polaroid-link.pin-1, a.polaroid-link.pin-2{display:none;}
 }
 
 /* ---- "As featured in" press belt, bottom of the home screen ----
@@ -253,14 +256,14 @@ a.polaroid-link:hover .cap-link, a.polaroid-link:focus-visible .cap-link{color:v
    per-item padding rather than flex gap for the same reason. */
 .press-belt{
   flex:none;
-  padding:clamp(12px,2vh,20px) 0 clamp(14px,2.6vh,24px);
+  padding:clamp(10px,1.6vh,16px) 0 clamp(10px,1.8vh,18px);
   border-top:1px solid var(--line);
 }
 .press-belt h2{
   font-family:var(--font-sans); font-size:16px; font-weight:500;
   letter-spacing:.08em; text-transform:uppercase;
   color:var(--ink-soft); text-align:center;
-  margin:0 0 clamp(10px,1.6vh,14px);
+  margin:0 0 clamp(6px,1.2vh,10px);
 }
 .press-viewport{
   overflow:hidden;
@@ -280,7 +283,7 @@ a.polaroid-link:hover .cap-link, a.polaroid-link:focus-visible .cap-link{color:v
 }
 .press-list li{flex:none; padding:0 clamp(12px,1.8vw,26px);}
 .press-list a{
-  display:block; padding:10px 14px; border-radius:12px;
+  display:block; padding:6px 14px; border-radius:12px;
   border:1.5px solid transparent;
   transition:background-color .2s ease, border-color .2s ease, transform .2s ease;
 }
@@ -323,7 +326,7 @@ a.polaroid-link:hover .cap-link, a.polaroid-link:focus-visible .cap-link{color:v
    presses play, and loading="lazy" means the iframe isn't even requested
    until it nears the viewport, so the homepage loads exactly as before. */
 .tv-feature{
-  padding:clamp(40px,7vh,72px) 16px clamp(48px,8vh,80px);
+  padding:clamp(14px,2.4vh,28px) 16px clamp(40px,7vh,72px);
   background:var(--paper-deep);
   border-top:1px solid var(--line);
 }
@@ -335,7 +338,7 @@ a.polaroid-link:hover .cap-link, a.polaroid-link:focus-visible .cap-link{color:v
 }
 .tv-feature p{
   font-size:clamp(18px,1.8vw,20px); color:var(--ink-soft);
-  max-width:56ch; margin:14px auto 28px;
+  max-width:62ch; margin:8px auto 18px;
 }
 .tv-frame{
   position:relative; width:100%; aspect-ratio:16/9;
@@ -798,7 +801,7 @@ footer a:hover{color:#fff;}
 <section class="tv-feature" aria-labelledby="tvHeading">
   <div class="tv-feature-inner">
     <h2 id="tvHeading">CareQuest on CTV Your Morning</h2>
-    <p>CareQuest was featured on CTV's national morning show. Watch the segment to see how we bring young volunteers and seniors together.</p>
+    <p>How teens are tackling senior loneliness, as featured on CTV's national morning show.</p>
     <div class="tv-frame">
       <iframe src="https://www.youtube-nocookie.com/embed/SB4hHuo9hUA" title="CareQuest on CTV Your Morning (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
